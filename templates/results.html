@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Scan Results</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Scan Results for {{ target }}</h1>
+      <h2>{{ total_vulns }} Vulnerabilities Found</h2>
+
+      {% for vuln in results %}
+      <div class="vuln severity-{{ vuln.severity.lower() }}">
+        <h3>{{ vuln.type }} - {{ vuln.severity }}</h3>
+        <p><strong>URL:</strong> {{ vuln.url }}</p>
+        <p><strong>Parameter:</strong> {{ vuln.parameter }}</p>
+        <p><strong>Payload:</strong> {{ vuln.payload }}</p>
+        <p><strong>Evidence:</strong> {{ vuln.response_snippet }}</p>
+        <p><strong>Time:</strong> {{ vuln.timestamp }}</p>
+      </div>
+      {% endfor %}
+
+      <a href="/">New Scan</a>
+    </div>
+  </body>
+</html>
